@@ -122,8 +122,9 @@ h1.co img{height:1.55em;width:auto;max-width:100%;display:block;transform:transl
 .frames figcaption b{font-weight:400;font-size:12px;letter-spacing:.06em;color:var(--muted);padding-top:3px}
 @media(max-width:700px){.frames{grid-template-columns:1fr}}
 </style>
-<style>h1.co .pair{display:inline-flex;align-items:flex-end;gap:0 .18em;white-space:nowrap}
-h1.co img.vl{height:.8em;transform:translateY(-.06em)}
+<style>h1.lockup{position:relative;display:block;width:min(86%,960px);margin:clamp(24px,5vw,64px) 0 clamp(56px,9vw,120px);line-height:0}
+h1.lockup img.vl{display:block;width:100%;height:auto}
+h1.lockup img.sig{position:absolute;width:34%;right:-9%;top:38%;height:auto;pointer-events:none}
 .frames figcaption{grid-template-columns:auto 1fr;gap:12px}.frames figcaption b{min-width:1.6em}
 .ph{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;min-width:0}@media(max-width:700px){.ph{grid-template-columns:1fr}}
 .ph.two{grid-template-columns:repeat(2,1fr)}@media(max-width:700px){.ph.two{grid-template-columns:1fr}}
@@ -133,7 +134,7 @@ h1.co img.vl{height:.8em;transform:translateY(-.06em)}
 <div class="top"><a href="https://shavkero.com/">Anton Shavkero</a><span>Director's notes</span><span>VOLT, 2026</span></div>
 
 <section class="hero">
-  <h1 class="co"><span>Anton Shavkero</span><span class="pair"><span class="x">×</span><img class="vl" src="./media/volt-logo.svg?v=2" alt="VOLT Energy"></span></h1>
+  <h1 class="lockup"><img class="vl" src="./media/volt-logo.svg?v=2" alt="VOLT Energy"><img class="sig" src="./media/sig-anton.png?v=2" alt="Anton Shavkero"></h1>
   <p class="kicker"><b class="pt">Включи утро. Прямо сейчас.</b> <span class="x">Ролик на 20 секунд для VOLT Energy.</span></p>
   <div class="hero-actions"><a class="cta" href="#concepts">Концепты</a><a class="cta ghost" href="#sb">Раскадровка</a><a class="cta ghost" href="#light">Тесты света</a></div>
 </section>
