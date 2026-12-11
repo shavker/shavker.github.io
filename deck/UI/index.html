@@ -1,1 +1,61 @@
-<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=/deck/UI/"><link rel="canonical" href="/deck/UI/"><a href="/deck/UI/">/deck/UI/</a>
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Signal Research — IDE Prototype</title><meta name="description" content="An interactive research IDE prototype with keyboard-driven typing and five replayable scenes."><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./split-layout.css"></head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V6a3 3 0 0 1 3-2Z"/></symbol>
+<symbol id="robot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="12" rx="3"/><path d="M12 8V4M2 12v5m20-5v5M9 12v3m6-3v3"/><circle cx="12" cy="3" r="1"/></symbol>
+<symbol id="split" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m6 3 15 9-15 9Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v3a7 7 0 0 0 14 0v-3m-7 10v4"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path d="m8 13 7-7a3 3 0 0 1 4 4L9 20a5 5 0 0 1-7-7L13 2a4 4 0 0 1 6 6L8 19"/></symbol>
+<symbol id="send" viewBox="0 0 24 24"><path d="m3 3 18 9-18 9 4-9Zm4 9h14"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 8M3 3v7h7"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="15" rx="2"/><path d="M5 7H3v14h13v-1"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="m9 2-1 4-4-1-2 4 3 3-3 3 2 4 4-1 1 4h6l1-4 4 1 2-4-3-3 3-3-2-4-4 1-1-4Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<nav class="director" aria-label="Prototype scenes">
+ <span class="brand"><i></i> SIGNAL / <span>PROTOTYPE</span></span>
+ 
+ <div class="director-actions"><button id="replay" title="Reset current scene"><svg><use href="#reset"/></svg><span>Reset</span></button><button id="fullscreen" title="Fullscreen"><svg><use href="#expand"/></svg></button><button id="cinema" title="Hide controls (Ctrl/⌘ + Shift + H)">Hide controls</button></div>
+</nav>
+<button id="show-controls" class="show-controls" title="Show scene controls">Show controls</button>
+<main class="app" aria-label="Research IDE prototype">
+ <header class="titlebar"><div class="traffic"><i></i><i></i><i></i></div><svg><use href="#split"/></svg><div class="search-shell"><svg><use href="#search"/></svg> c6_runs</div><div class="window-tools"><svg><use href="#split"/></svg><svg><use href="#settings"/></svg><span>Agents Window ↗</span></div></header>
+ <div class="workspace">
+  <section class="left-column">
+   <div class="editor">
+    <header class="pane-tabs"><div class="file-tab"><span class="python-icon">Py</span>the_pipeline.py <span class="file-change" id="file-change">M</span><svg><use href="#close"/></svg></div><div class="pane-tools"><svg><use href="#play"/></svg><svg><use href="#chevron"/></svg><svg><use href="#split"/></svg><span>···</span></div></header>
+    <div class="breadcrumbs"><span class="python-icon">Py</span> the_pipeline.py <span class="file-status" id="file-status">Python</span></div>
+    <div class="code-scroll" id="code-scroll"><div class="code-lines" id="code-lines" aria-label="Python code"></div></div>
+    <footer class="editor-status"><span id="editor-activity">Ready</span><span id="line-position">Ln 4, Col 1</span><span>Spaces: 4</span><span>UTF-8</span><span>Python</span></footer>
+   </div>
+   <section class="terminal" aria-label="Terminal">
+    <header class="terminal-tabs"><span>Problems <b id="problems">0</b></span><span>Output</span><span>Debug Console</span><span class="active">Terminal</span><span>Ports</span><div class="terminal-tools"><i id="connection-dot"></i><span>ssh</span><svg><use href="#plus"/></svg><svg><use href="#chevron"/></svg><svg><use href="#split"/></svg><span>···</span></div></header>
+    <div class="terminal-body">
+     <div class="terminal-clock"><span id="clock">Thu Dec 10 08:53:20 2026</span><span>(Press <em>H</em> for help or <em>q</em> to quit)</span></div>
+     <div class="monitor-banner"><b>NVITOP 1.6.2</b><span>Driver Version: 595.71.05</span><span>CUDA Driver Version: 13.2</span></div>
+     <table class="gpu-table" aria-label="GPU activity"><colgroup><col style="width:24%"><col style="width:18%"><col style="width:8%"><col style="width:10%"><col style="width:20%"><col style="width:20%"></colgroup><thead><tr><th>GPU Fan Temp Perf Pwr:Usage/Cap</th><th>Memory-Usage</th><th>GPU-Util</th><th>Compute M.</th><th>Memory</th><th>Utilization</th></tr></thead><tbody id="gpu-rows"></tbody></table>
+     <div class="system-stats"><div class="meters"><div class="meter progress-meter"><strong id="progress-label">PROGRESS:</strong><div id="progress-track" class="track" role="progressbar" aria-label="Experiment progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill" class="fill"></div></div><b id="progress-value">0%</b></div><div class="meter memory-meter"><strong>MEM:</strong><div class="track"><div class="fill" id="system-memory-fill"></div></div><b id="system-memory-value">6.1%</b></div></div><div class="system-details"><div><span>UPTIME 13.7d</span><span id="load">LOAD 0.3/0.8/1.1</span></div><div><span id="used">USED 365.9GiB</span><span>SWAP 0.0%</span></div></div></div>
+     <div class="process-box"><div class="process-head"><span id="process-state">Processes: awaiting input</span><span class="host">research@compute-01</span></div><div id="process-line" class="process-line">GPU     PID      USER     GPU-MEM     %SM     %CPU     TIME    COMMAND</div></div>
+    </div>
+   </section>
+  </section>
+  <section class="agent" aria-label="Agent chat">
+   <header class="pane-tabs"><div class="chat-tab"><svg><use href="#chat"/></svg><span>Quantum trading ne...</span><svg><use href="#close"/></svg></div><div class="pane-tools"><svg><use href="#plus"/></svg><span>···</span><svg><use href="#split"/></svg></div></header>
+   <div class="chat-scroll" id="chat-scroll"><div class="chat-content" id="chat-content"></div><div class="working-indicator" id="working-indicator" hidden><i></i><span id="working-text">Preparing experiment</span><span id="working-pct" class="working-pct"></span></div></div>
+   <div class="composer" id="composer"><div class="prompt-input" id="prompt-input" tabindex="0" role="textbox" aria-readonly="true" aria-label="Prompt rehearsal: press any letter or number to type the prepared prompt"><span id="prompt-text"></span><span class="typing-caret" id="typing-caret"></span><span id="placeholder">Plan, Build, / for skills, @ for context</span></div><div class="composer-controls"><div class="selector agent-selector"><svg><use href="#robot"/></svg><span>Agent</span><svg class="chev"><use href="#chevron"/></svg></div><div class="selector model-selector">Claude Opus 5.5 Medium<svg class="chev"><use href="#chevron"/></svg></div><div class="composer-icons"><span id="agent-spinner" class="agent-spinner"></span><svg><use href="#clip"/></svg><svg><use href="#mic"/></svg><button id="send" aria-label="Start processing" title="Start processing (Enter)"><svg><use href="#send"/></svg></button></div></div></div>
+  </section>
+ </div>
+ <footer class="split-statusbar" aria-label="IDE status"><div class="status-project"><svg><use href="#split"/></svg><span>c6_runs</span><span class="status-check"><svg><use href="#check"/></svg>0 problems</span></div><div class="status-file"><span id="split-line-position">Ln 4, Col 1</span><span>Spaces: 4</span><span>Python</span></div><div class="status-agent"><svg><use href="#chat"/></svg><span>Agent Stats: <b id="split-progress">0%</b></span><span id="split-state">Ready</span></div></footer>
+</main>
+<footer class="rehearsal-bar"><span id="instruction">Press any letter or number to type the prepared prompt. Then press Enter.</span><span id="scene-status">Ready to type</span><button id="finish-prompt">Fill prompt</button><button id="start-run">Start · Enter</button></footer>
+<div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+<script type="module" src="./app.js"></script>
+</body></html>
