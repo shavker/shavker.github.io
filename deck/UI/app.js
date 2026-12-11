@@ -47,4 +47,7 @@ document.addEventListener('keydown',event=>{if((event.ctrlKey||event.metaKey)&&e
 
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state.phase==='running')state.hiddenAt=performance.now();else if(state.hiddenAt){state.startedAt+=performance.now()-state.hiddenAt;state.hiddenAt=0;}});
 $('gpu-rows').innerHTML=Array.from({length:8},(_,i)=>`<tr id="gpu-${i}"></tr>`).join('');
+
+function autoplay(){clearTimeout(state.autoTimer);if(state.scene!=='split'||state.phase!=='ready')return;if(state.typed<PROMPT.length){typeNext();state.autoTimer=setTimeout(autoplay,45+Math.random()*55);}else state.autoTimer=setTimeout(()=>{if(state.phase==='ready')start();},600);}
+const _reset=reset;reset=function(scene){clearTimeout(state.autoTimer);_reset(scene);if(state.scene==='split')state.autoTimer=setTimeout(autoplay,900);};
 reset('split');
