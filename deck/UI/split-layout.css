@@ -35,7 +35,7 @@ body.split-layout{--bg:#24292e;--line:#363d43;--fg:#d2d6dc;--muted:#8b9299;--u:c
 .split-layout .working-indicator{font-size:1.02em;margin:1.15em .2em .5em;min-height:1.4em;color:#7f878e}
 .split-layout .working-indicator i{display:none}
 .working-pct{display:none}
-.split-layout .working-pct{display:inline-block;margin-left:.55em;white-space:pre;font-family:Consolas,'Courier New',monospace;font-size:.92em;color:#8d959c;font-variant-numeric:tabular-nums;animation:pct-flicker 1.6s steps(1) infinite}
+.split-layout .working-pct{display:inline;margin-left:.55em;white-space:pre;font-family:Consolas,'Courier New',monospace;font-size:.92em;color:#8d959c;font-variant-numeric:tabular-nums;animation:pct-flicker 1.6s steps(1) infinite}
 .split-layout #working-text{background:linear-gradient(100deg,#727b82 25%,#c6cbd0 46%,#727b82 67%);background-size:260% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:planning-sweep 2.2s linear infinite}
 .split-layout .composer{margin:.5em 1.25em 1em;padding:.85em .95em .75em;background:#30353a;border:1px solid #555d63;border-radius:1.5em;box-shadow:none}
 .split-layout .prompt-input{min-height:3.2em;line-height:1.45;font-size:1.2em}
@@ -62,3 +62,5 @@ body.split-layout{--bg:#24292e;--line:#363d43;--fg:#d2d6dc;--muted:#8b9299;--u:c
 @media(max-width:700px){body.split-layout{--u:13px}.split-layout .workspace{min-width:760px}.split-layout .split-statusbar{min-width:760px}.scene-tabs button{padding:0 5px}.director-actions #cinema,.director-actions #fullscreen{display:none}.director-actions{gap:0}}
 @media(prefers-reduced-motion:reduce){.split-layout #working-text{animation:none;background:none;color:#a0a8ae}.split-layout .working-pct{animation:none}}
 
+
+.split-layout .working-pct .tb-bar{display:block;margin-top:.35em}
